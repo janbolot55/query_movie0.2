@@ -1,0 +1,148 @@
+/* SearchModal.module.scss */
+.modal {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modalContent {
+  width: 90%;
+  height: 100vh;
+  background: #00000016;
+  padding: 20px 30px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: translateY(-50px);
+  transition: all 0.3s ease;
+}
+
+.show .modalContent {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+  }
+
+  .close {
+    cursor: pointer;
+    font-size: 1.8rem;
+    transition: 0.2s;
+
+    &:hover {
+      color: #ba18ff;
+    }
+  }
+}
+
+.searchContainer {
+  margin-bottom: 10px;
+}
+
+input {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+
+  &::placeholder {
+    color: #888;
+  }
+
+  &:focus {
+    outline: none;
+    border: 2px solid #ba18ff;
+  }
+}
+
+.resultCount {
+  color: #aaa;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 15px;
+}
+
+.movieItem {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  background: #111;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+img {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+}
+
+.title {
+  color: #fff;
+  padding: 8px;
+
+  h3 {
+    font-size: 0.95rem;
+    margin: 0 0 5px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  h2,
+  p {
+    font-size: 0.8rem;
+    margin: 0;
+    color: #aaa;
+  }
+}
+
+.infoText {
+  color: #aaa;
+  font-size: 0.9rem;
+  text-align: center;
+  grid-column: 1 / -1;
+}
+
+.noImage {
+  width: 100%;
+  aspect-ratio: 2/3;
+  background: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 80%;
+    height: auto;
+    opacity: 0.5;
+  }
+}

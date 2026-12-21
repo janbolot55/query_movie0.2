@@ -1,0 +1,74 @@
+.trending {
+  margin: 20px 0;
+
+  .Title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+
+    h1 {
+      font-size: 1.8rem;
+      color: #fff;
+    }
+
+    .TrendingBtn {
+      display: flex;
+      gap: 10px;
+
+      button {
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: none;
+        background: #333;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .active {
+        background: #ba18ff;
+      }
+    }
+  }
+
+  .sliderWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .trendingCards {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 10px;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .arrowLeft,
+  .arrowRight {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(20, 20, 20, 0.7);
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 10;
+  }
+
+  .arrowLeft {
+    left: -20px;
+  }
+
+  .arrowRight {
+    right: -20px;
+  }
+}
